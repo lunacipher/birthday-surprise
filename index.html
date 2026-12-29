@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <main id="app">
+
+        <section id="gift-screen" class="screen active">
+
+            <h1>A surprise awaits you... ✨</h1>
+            <p class="subtitle">Something special, just for you.</p>
+
+            <button class="gift" id="gift" aria-label="Open your gift">
+                <span class="gift-glow"></span>
+
+                <span class="gift-body">
+                    <span class="ribbon-vertical"></span>
+                </span>
+
+                <span class="gift-lid">
+                    <span class="bow-left"></span>
+                    <span class="bow-right"></span>
+                    <span class="bow-center"></span>
+                </span>
+            </button>
+
+            <p class="hint">Tap the gift to open 🎁</p>
+
+        </section>
+
+        <section id="pin-screen" class="screen">
+
+    <div class="lock-panel">
+
+        <div id="clock">00:00</div>
+
+        <p class="lock-subtitle">Birthday Surprise ♥️</p>
+
+        <div class="lock-icon">🔒</div>
+
+        <p class="pin-title">Enter the secret code</p>
+
+        <div id="pin-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div id="keypad">
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <div></div>
+            <button data-key="0">0</button>
+            <button data-key="delete">⌫</button>
+        </div>
+
+        <p id="pin-message"></p>
+
+    </div>
+
+</section>
+
+
+    </main>
+<!-- PERDET E TEATRIT -->
+
+<section id="curtain-screen" class="screen">
+
+    <div class="curtain-stage">
+
+        <div class="stage-content">
+            <div class="stage-icon">✨</div>
+
+            <h1>There's something I want to tell you...</h1>
+
+            <p>That's why I made something for you...</p>
+
+            <button id="continue-btn">
+                Continue ✨
+            </button>
+        </div>
+
+        <div class="curtain curtain-left"></div>
+
+        <div class="curtain curtain-right"></div>
+
+        <button id="open-curtain">
+            💖 Open
+        </button>
+
+    </div>
+
+</section>
+<!-- TORTA E DITELINDJES -->
+
+<section id="cake-screen" class="screen">
+
+    <h1>Happy Birthday! ✨</h1>
+
+    <p class="cake-subtitle">
+        Today, the universe celebrates you.
+    </p>
+
+    <div class="cake">
+
+        <div class="candles">
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+            <div class="candle">
+                <span class="flame"></span>
+            </div>
+
+        </div>
+
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+
+    </div>
+
+    <p id="wish-text">
+        Close your eyes and make a wish...
+    </p>
+
+    <button id="blow-candles">
+        Make a wish ✨
+    </button>
+
+    <div id="birthday-counter">
+
+        <p class="counter-title">
+            The world has been brighter for...
+        </p>
+
+        <div class="counter-grid">
+
+            <div>
+                <span id="years">00</span>
+                <small>Years</small>
+            </div>
+
+            <div>
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+
+            <div>
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+
+            <div>
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div>
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button id="cake-next">
+        Next surprise ♥️
+    </button>
+
+</section>
+<section id="photoScreen" style="display: none;">
+
+    <h1>A little reminder... ✨</h1>
+
+    <div class="photo-frame">
+        <img src="photo.png" alt="Special memory">
+    </div>
+
+    <p class="photo-message">
+        Some people make the world more beautiful
+        simply by being themselves.
+    </p>
+
+    <button id="photoNext" class="surprise-btn">
+        Continue ✨
+    </button>
+
+</section>
+<section id="letterScreen" style="display: none;">
+
+    <h1>A few words for you... ✨</h1>
+
+    <p>A few words, just for you.</p>
+
+    <div id="envelope">
+
+        <div class="envelope-back"></div>
+
+        <div class="letter-paper">
+
+            <h2>Happy Birthday!</h2>
+
+            <p id="letterText"></p>
+
+        </div>
+
+        <div class="envelope-front"></div>
+
+        <div class="envelope-flap"></div>
+
+        <div class="envelope-seal">♥️</div>
+
+    </div>
+
+    <p id="letterHint">
+        Tap the envelope to open 💌
+    </p>
+
+</section>
+<section id="butterflyFinale" hidden>
+
+    <canvas id="butterflyCanvas"></canvas>
+
+    <div id="finalMessage">
+        <h1>Happy Birthday!</h1>
+        <p>May your dreams always find their wings.</p>
+    </div>
+
+    <button id="replaySurprise">
+        Replay the magic ✨
+    </button>
+
+</section>
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
